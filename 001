@@ -1,0 +1,66 @@
+export default function ReFormCO2EngineApp() {
+  const { useMemo, useState, useEffect } = React;
+
+  const materialData = {
+    sponplate: {
+      label: "Sponplate",
+      density: 680,
+      co2PerKgNew: 0.9,
+      defaultProcessKg: 3.0,
+      note: "Foreløpig standardverdi for volum, vekt og klimaeffekt."
+    },
+    mdf: {
+      label: "MDF",
+      density: 730,
+      co2PerKgNew: 1.1,
+      defaultProcessKg: 3.5,
+      note: "Brukes for produkter med MDF-kjerne eller tilsvarende plateoppbygning."
+    },
+    finer: {
+      label: "Finert plate",
+      density: 620,
+      co2PerKgNew: 0.85,
+      defaultProcessKg: 3.0,
+      note: "Foreløpig standardverdi frem til egne produktspesifikke referanser er på plass."
+    },
+    kryssfiner: {
+      label: "Kryssfiner",
+      density: 600,
+      co2PerKgNew: 0.85,
+      defaultProcessKg: 3.0,
+      note: "Egnet for lettere konstruksjoner og spesialprodukter."
+    },
+    staal: {
+      label: "Stål",
+      density: 7850,
+      co2PerKgNew: 1.9,
+      defaultProcessKg: 4.0,
+      note: "Kan brukes på understell, rammer og komponenter i metall."
+    },
+    glass: {
+      label: "Glass",
+      density: 2500,
+      co2PerKgNew: 1.0,
+      defaultProcessKg: 2.0,
+      note: "Foreløpig forenklet faktor for produkter eller komponenter med glass."
+    }
+  };
+
+  const presets = {
+    reformDesk: {
+      productName: "ReForm Desk",
+      productType: "Produkt",
+      material: "sponplate",
+      lengthMm: 1600,
+      widthMm: 800,
+      thicknessMm: 22,
+      reusedShare: 100,
+      processKg: 3.0,
+      transportKg: 1.5,
+      materialFactor: 1.0,
+      wasteFactor: 1.0,
+      description: "Markedets første industrielt oppgraderte skrivebord med ombrukt kjerne og ny overflate."
+    },
+    reformGrid: {
+      productName: "ReForm Grid",
+      productType: "Produkt",
